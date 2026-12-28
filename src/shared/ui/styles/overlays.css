@@ -1,0 +1,101 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  background: var(--scrim);
+  animation: overlay-fade 0.16s ease-out;
+}
+
+.overlay__panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-overlay);
+  max-height: 100%;
+  min-height: 0;
+}
+
+.overlay__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px 10px 20px;
+  flex-shrink: 0;
+}
+
+.overlay__title { font-size: 1.0625rem; font-weight: 700; }
+.overlay__body { padding: 4px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.overlay__foot { display: flex; gap: 10px; padding: 12px 20px calc(16px + var(--safe-bottom)); border-top: 1px solid var(--line); flex-shrink: 0; }
+.overlay__foot > * { flex: 1; }
+
+/* Bottom sheet on phones */
+.overlay--sheet { align-items: flex-end; }
+.overlay--sheet .overlay__panel {
+  width: 100%;
+  max-height: 88dvh;
+  border-radius: 24px 24px 0 0;
+  padding-bottom: var(--safe-bottom);
+  animation: sheet-up 0.2s ease-out;
+}
+
+.overlay--sheet .overlay__foot { padding-bottom: 16px; }
+
+/* Left drawer */
+.overlay--drawer .overlay__panel {
+  width: min(86vw, 340px);
+  height: 100%;
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  animation: drawer-in 0.2s ease-out;
+}
+
+/* Centered dialog */
+.overlay--dialog { align-items: center; justify-content: center; padding: 20px; }
+.overlay--dialog .overlay__panel { width: min(100%, 480px); max-height: 88dvh; border-radius: 20px; }
+
+@media (min-width: 600px) {
+  .overlay--sheet { align-items: center; justify-content: center; padding: 24px; }
+  .overlay--sheet .overlay__panel { width: min(100%, 560px); border-radius: 18px; padding-bottom: 0; animation: overlay-fade 0.16s ease-out; }
+}
+
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
+  transform: translateX(-50%);
+  z-index: 80;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-float);
+  animation: overlay-fade 0.16s ease-out;
+}
+
+@keyframes overlay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(-24px); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}

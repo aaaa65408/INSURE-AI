@@ -1,0 +1,5 @@
+.ntf { align-items: flex-start; padding-top: 14px; padding-bottom: 14px; }
+.ntf[data-unread] { background: var(--tint-bg); }
+.ntf[data-unread] .list-row__title { font-weight: 700; }
+.ntf__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+.ntf .list-row__sub { font-size: 0.8125rem; line-height: 1.5; }

@@ -1,0 +1,4 @@
+.regulation__head { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.regulation__meta { display: block; margin-top: 2px; }
+.regulation__article { display: grid; gap: 10px; scroll-margin-top: calc(var(--topbar-h) + var(--safe-top) + 12px); }
+.regulation__article[data-focused] .block--clause { box-shadow: 0 0 0 2px var(--brand); }

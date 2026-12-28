@@ -1,0 +1,54 @@
+.claim-wizard { max-width: 760px; }
+.claim-nav { display: flex; gap: 10px; }
+.claim-nav > * { flex: 1; }
+.claim-heading { font-size: 1.0625rem; font-weight: 700; margin-bottom: 8px; }
+
+.claim-clauses { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.claim-clauses legend { padding: 0; margin-bottom: 8px; }
+.claim-clause {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  cursor: pointer;
+}
+
+.claim-clause:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.claim-clause input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--brand); }
+.claim-clause__text { display: block; margin: 6px 0 2px; font-weight: 500; font-size: 0.9375rem; }
+
+.claim-add { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+
+.claim-result { padding: 16px; border-radius: var(--r-card); border: 1px solid transparent; display: grid; gap: 6px; }
+.claim-result__status { font-size: 1.25rem; font-weight: 700; }
+.claim-result--ok { background: var(--ok-soft); border-color: var(--ok); }
+.claim-result--ok .claim-result__status { color: var(--ok); }
+.claim-result--bad { background: var(--bad-soft); border-color: var(--bad); }
+.claim-result--bad .claim-result__status { color: var(--bad); }
+.claim-result--neutral { background: var(--neutral-soft); border-color: var(--neutral); }
+.claim-result--neutral .claim-result__status { color: var(--neutral); }
+.claim-result--warn { background: var(--warn-soft); border-color: var(--warn); }
+.claim-result--warn .claim-result__status { color: var(--warn); }
+
+.claim-record { display: flex; align-items: center; gap: 4px; padding-right: 6px; }
+.claim-record__link { flex: 1; min-width: 0; display: grid; gap: 3px; padding: 12px 8px 12px 16px; font-size: 0.875rem; }
+
+.claim-progress {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  font-size: 0.84375rem;
+}
+
+.claim-progress:hover { border-color: var(--brand-line); }
+.claim-progress__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.claim-progress__head b { font-weight: 500; overflow-wrap: anywhere; }
+.claim-progress__hint { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; }
+.claim-progress__step { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 2px; }
+.claim-progress__step b { color: var(--brand); }

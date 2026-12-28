@@ -1,0 +1,6 @@
+.documents-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.documents-top .grow { flex: 1 1 220px; }
+.document-row { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.upload-file { display: grid; gap: 6px; justify-items: start; }
+.document-page { display: grid; gap: 10px; justify-items: start; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
+.document-page__text { white-space: pre-line; line-height: 1.8; font-size: 0.9375rem; overflow-wrap: anywhere; }

@@ -1,0 +1,7 @@
+/* Global design system. Feature styles are imported by the feature that owns them. */
+@import '../shared/ui/styles/tokens.css';
+@import '../shared/ui/styles/base.css';
+@import '../shared/ui/styles/controls.css';
+@import '../shared/ui/styles/surfaces.css';
+@import '../shared/ui/styles/overlays.css';
+@import '../shared/ui/styles/content.css';

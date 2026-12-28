@@ -1,0 +1,76 @@
+/* AI explanation vs. official clause text: different background, border and label. */
+.block { border-radius: var(--r-card); padding: 14px 16px; border: 1px solid var(--line); min-width: 0; }
+.block__label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; }
+.block__body { font-size: 0.9375rem; line-height: 1.75; overflow-wrap: anywhere; white-space: pre-line; }
+.block--ai { background: var(--brand-soft); border-color: var(--brand-line); }
+.block--ai .block__label { color: var(--brand); }
+.block--clause { background: var(--clause-bg); border-color: var(--clause-line); border-left-width: 4px; }
+.block--clause .block__label { color: var(--warn); }
+
+.citation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  min-width: 0;
+}
+
+a.citation:hover { border-color: var(--brand-line); }
+.citation__page {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.citation__main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.citation__title { font-weight: 500; overflow-wrap: anywhere; }
+.citation__meta { color: var(--muted); font-size: 0.75rem; overflow-wrap: anywhere; }
+.citation-list { display: grid; gap: 8px; }
+
+.disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.disclaimer svg { color: var(--warn); flex-shrink: 0; margin-top: 1px; }
+
+.offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.prose { font-size: 0.9375rem; line-height: 1.8; overflow-wrap: anywhere; }
+.prose p + p { margin-top: 0.75em; }
+
+.bullets { display: grid; gap: 6px; font-size: 0.875rem; }
+.bullets li { position: relative; padding-left: 16px; }
+.bullets li::before { content: ''; position: absolute; left: 3px; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }

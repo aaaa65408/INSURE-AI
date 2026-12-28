@@ -1,0 +1,11 @@
+# Project rules
+
+- This project root is `apps/android-client` of the INSURE AI monorepo; code must drop back into that folder unchanged. Why: the user merges it into their GitHub repo. `.lovable/`, `bun.lock` and `.oj-cache/` are not part of that drop.
+- Stack is fixed: React 19, react-router-dom 7, Vite, Capacitor 7, TypeScript, Vitest, ESLint boundaries. No Tailwind, no UI library, no TanStack. Why: locked by the user; `capacitor.config.ts`, package scripts and CI stay as they are.
+- Styling is plain CSS with variables from `src/shared/ui/styles/tokens.css`; light/dark switch by `data-theme`. Why: one design system for every feature. The Tailwind folder guides do not apply here.
+- Follow `docs/ARCHITECTURE_RULES.md`: `domain` / `application` / `data` / `presentation` per feature, public `index.ts`, files about 150–250 lines. Why: enforced by review and by `npm run lint`.
+- Features never import each other; cross-feature behaviour goes through `src/shared/ports` and is wired in `src/app/bootstrap/AppProviders.tsx`, or is composed in `src/app/navigation/router.tsx`. Why: the boundaries lint rule fails otherwise.
+- All data goes through a repository interface in `domain`; the feature's `data/*Container.ts` picks the API adapter or the mock from `src/shared/config/env.ts`. Why: mocks must be replaceable by real APIs without touching screens; UI never calls Supabase.
+- Async screens render through `AsyncView` (loading, empty, error, retry); requests take an `AbortSignal`. Why: stability rules.
+- Sheets, drawers and dialogs that can be dismissed open through `useOverlayRoute`. Why: the Android back key must close them before leaving the page.
+- Mock data types mirror `packages/*` domain models and `backend/api` DTOs; do not change backend, supabase or packages from here.

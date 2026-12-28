@@ -1,0 +1,2 @@
+import {describe,expect,it} from 'vitest';import {withTimeout} from './withTimeout';
+describe('withTimeout',()=>{it('returns a successful result',async()=>{await expect(withTimeout(async()=> 'ok',100)).resolves.toBe('ok')});it('rejects when operation times out',async()=>{const op=(signal:AbortSignal)=>new Promise<string>((_resolve,reject)=>signal.addEventListener('abort',()=>reject(new Error('aborted')),{once:true}));await expect(withTimeout(op,5)).rejects.toMatchObject({code:'TIMEOUT'})})});

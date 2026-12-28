@@ -1,0 +1,87 @@
+.home__hello { font-size: 0.8125rem; color: var(--muted); }
+.home__headline { font-size: 1.625rem; font-weight: 700; line-height: 1.25; margin-top: 4px; }
+
+.ai-card { border-radius: var(--r-card); background: var(--tint-bg); border: 1px solid var(--tint-line); padding: 16px; }
+.ai-card__head { display: flex; align-items: center; gap: 12px; }
+.ai-card__title { font-size: 1.0625rem; font-weight: 700; }
+.ai-card__sub { font-size: 0.8125rem; color: var(--muted); }
+.ai-card__prompts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ai-card__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line);
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.ai-card--wide { background: var(--hero-bg); border-color: transparent; color: var(--hero-ink); }
+:root[data-theme='dark'] .ai-card--wide { border-color: var(--line); }
+.ai-card--wide .ai-card__title { font-size: 0.9375rem; }
+.ai-card--wide .ai-card__sub { color: var(--hero-muted); font-size: 0.78125rem; }
+.ai-card--wide .ai-card__prompts { margin-top: 12px; }
+.ai-card--wide .ai-card__chip { background: var(--hero-chip-bg); border-color: var(--hero-chip-line); color: inherit; font-weight: 400; min-height: 32px; font-size: 0.78125rem; }
+:root[data-theme='dark'] .ai-card--wide .ai-card__chip { color: var(--brand); font-weight: 500; }
+.ai-card__ask { display: flex; align-items: center; gap: 8px; height: 40px; margin-top: 12px; padding: 0 4px 0 16px; border-radius: 10px; background: #ffffff; }
+:root[data-theme='dark'] .ai-card__ask { background: var(--bg); border: 1px solid var(--line); }
+.ai-card__input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: 0.8125rem; color: #0f2a5c; }
+:root[data-theme='dark'] .ai-card__input { color: var(--ink); }
+.ai-card__input::placeholder { color: #5f6e8e; opacity: 1; }
+:root[data-theme='dark'] .ai-card__input::placeholder { color: var(--muted); }
+.ai-card__ask:focus-within { outline: 2px solid #ffffff; outline-offset: 2px; }
+.ai-card__send { width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; border-radius: 8px; background: var(--brand); color: var(--on-brand); }
+
+.quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.quick-grid__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 92px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.quick-grid__item:hover { border-color: var(--brand-line); }
+.quick-grid__icon { color: var(--brand); }
+
+.recent__row { justify-content: space-between; min-height: 56px; }
+.recent__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent__name b { font-weight: 400; }
+.recent__company, .recent__version, .recent__tag { display: none; }
+.recent__time { font-size: 0.75rem; color: var(--muted); flex-shrink: 0; }
+
+.home__inline--claims { display: none; }
+
+@media (min-width: 600px) {
+  .home { gap: 16px; }
+  .home__greeting { display: none; }
+  .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quick-grid__item { flex-direction: row; align-items: center; justify-content: flex-start; height: 48px; padding: 0 16px; border-radius: 10px; font-size: 0.84375rem; }
+  .quick-grid__icon { display: none; }
+  .recent__row { min-height: 48px; gap: 12px; }
+  .recent__name b { font-weight: 500; }
+  .recent__inline-tag { display: none; }
+  .recent__company { display: block; width: 104px; color: var(--muted); flex-shrink: 0; }
+  .recent__version { display: block; width: 44px; color: var(--muted); flex-shrink: 0; }
+  .recent__tag { display: block; width: 56px; text-align: center; flex-shrink: 0; }
+  .recent__time { width: 52px; text-align: right; font-size: 0.8125rem; }
+  .home__inline--claims { display: block; }
+}
+
+@media (min-width: 600px) and (max-width: 719px) {
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recent__version { display: none; }
+}
+
+/* The right rail takes over favorites and claims once there is room for it. */
+@media (min-width: 1100px) {
+  .home__inline { display: none !important; }
+}
