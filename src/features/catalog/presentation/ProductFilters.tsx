@@ -45,7 +45,7 @@ export function ProductFilters({ options, values, onChange }: ProductFiltersProp
               <option value="">全部公司</option>
               {options?.companies.map((company) => (
                 <option key={company.id} value={company.name}>
-                  {company.name}
+                  {company.sample ? `${company.name}（示範）` : company.name}
                 </option>
               ))}
             </select>

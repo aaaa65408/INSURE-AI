@@ -1,8 +1,6 @@
 export type AppErrorCode =
   | 'NETWORK'
   | 'TIMEOUT'
-  | 'UNAUTHORIZED'
-  | 'FORBIDDEN'
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'VALIDATION'

@@ -28,10 +28,10 @@ const GROUPS: { title: string; items: MoreItem[] }[] = [
     ],
   },
   {
-    title: '帳號',
+    title: '設定',
     items: [
       { label: '通知', description: 'OCR 結果、審核結果與系統公告', to: routes.notifications, icon: 'bell' },
-      { label: '個人設定', description: '顯示名稱、外觀、字體大小與登出', to: routes.settings, icon: 'settings' },
+      { label: '個人設定', description: '顯示名稱、外觀、字體大小與資料來源', to: routes.settings, icon: 'settings' },
     ],
   },
 ];

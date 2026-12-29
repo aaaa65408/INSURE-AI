@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "companies",
+  "recordKind": "sample",
+  "updatedAt": "2026-12-29",
+  "note": "示範資料：公司與商品皆為虛構，只用來展示功能，不是任何保險公司的真實商品。",
+  "records": [
+    {
+      "id": "co-guotaihe",
+      "officialCode": null,
+      "name": "國泰和人壽",
+      "englishName": null,
+      "sector": "life",
+      "address": null,
+      "phone": null,
+      "announcedDate": null,
+      "sourceId": null,
+      "sourceUrl": null,
+      "verification": "sample",
+      "lastUpdated": "2026-12-29"
+    },
+    {
+      "id": "co-xinguang-antai",
+      "officialCode": null,
+      "name": "新光安泰人壽",
+      "englishName": null,
+      "sector": "life",
+      "address": null,
+      "phone": null,
+      "announcedDate": null,
+      "sourceId": null,
+      "sourceUrl": null,
+      "verification": "sample",
+      "lastUpdated": "2026-12-29"
+    },
+    {
+      "id": "co-fudakang",
+      "officialCode": null,
+      "name": "富達康人壽",
+      "englishName": null,
+      "sector": "life",
+      "address": null,
+      "phone": null,
+      "announcedDate": null,
+      "sourceId": null,
+      "sourceUrl": null,
+      "verification": "sample",
+      "lastUpdated": "2026-12-29"
+    },
+    {
+      "id": "co-yuanhe",
+      "officialCode": null,
+      "name": "遠和人壽",
+      "englishName": null,
+      "sector": "life",
+      "address": null,
+      "phone": null,
+      "announcedDate": null,
+      "sourceId": null,
+      "sourceUrl": null,
+      "verification": "sample",
+      "lastUpdated": "2026-12-29"
+    }
+  ]
+}

@@ -82,6 +82,11 @@ export function VersionDocuments({ version, gaps }: VersionDocumentsProps) {
                   ) : (
                     <div className="list-row">{body}</div>
                   )}
+                  {document.officialPdfUrl && (
+                    <a className="small" href={document.officialPdfUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>
+                      開啟官方 PDF
+                    </a>
+                  )}
                 </li>
               );
             })}

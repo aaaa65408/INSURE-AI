@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { catalogService, isCatalogMock } from '@features/catalog/data/catalogContainer';
+import { catalogService } from '@features/catalog/data/catalogContainer';
 import { ProductSummaryCard } from '@features/catalog/presentation/ProductSummaryCard';
 import { VersionDocuments } from '@features/catalog/presentation/VersionDocuments';
 import { VersionLookupForm, type LookupResult } from '@features/catalog/presentation/VersionLookupForm';
@@ -39,7 +39,7 @@ export function ProductDetailPage() {
 
   return (
     <div className="page product-detail">
-      {isCatalogMock && <MockDataNote text="示範商品與示範版本，保險公司為虛構" />}
+      {loaded?.detail.source.sample && <MockDataNote text="示範商品與示範版本，保險公司為虛構" />}
       <AsyncView
         state={overview.state}
         onRetry={overview.reload}

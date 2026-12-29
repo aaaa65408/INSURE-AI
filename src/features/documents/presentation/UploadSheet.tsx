@@ -92,7 +92,7 @@ export function UploadSheet({ open, documents, targets, onClose, onUploaded }: U
 
       {phase.name === 'done' && (
         <div className="stack stack--sm">
-          <Notice tone="ok">上傳完成。文件已排入 OCR 處理，完成或失敗時會出現在通知中心。</Notice>
+          <Notice tone="ok">已在這台裝置建立試用紀錄（只記錄檔名，檔案沒有送出）。OCR 為示範流程，尚未連接正式服務。</Notice>
           <div className="row">
             <Button variant="secondary" onClick={reset}>
               再上傳一份

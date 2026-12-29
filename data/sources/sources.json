@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "sources",
+  "updatedAt": "2026-12-29",
+  "note": "官方公開資料來源登記表。access.method：automated＝可由程式定期讀取；manual_required＝需人工取得（有驗證碼、拒絕自動連線或需逐頁查詢），程式不會嘗試繞過；not_checked＝尚未逐一確認。",
+  "records": [
+    {
+      "id": "tii-open-data-k106",
+      "name": "保險公司基本資料(含分公司)",
+      "organisation": "金融監督管理委員會保險局（由保險事業發展中心開放資料 API 提供）",
+      "url": "https://data.gov.tw/dataset/122361",
+      "machineReadableUrl": "https://openapi.tii.org.tw/TIIOpenData/API/CSV_EXPORT?TableID=K106",
+      "provides": ["保險公司名稱", "機構代碼", "機構類別", "地址", "電話", "公告日期"],
+      "license": "政府資料開放授權條款－第1版",
+      "access": { "method": "automated", "reason": "CSV 開放資料，不需登入或驗證碼。", "checkedAt": "2026-12-29" },
+      "usedFor": ["data/companies/official.json"]
+    },
+    {
+      "id": "tii-insprod",
+      "name": "保險商品查詢資料庫",
+      "organisation": "財團法人保險事業發展中心",
+      "url": "https://insprod.tii.org.tw/",
+      "machineReadableUrl": null,
+      "provides": ["商品名稱", "銷售日", "停售日", "保險商品編號", "核准／核備／備查日期與文號", "保單條款 PDF", "費率", "要保書"],
+      "license": "未標示開放授權；文件著作權屬各保險公司。",
+      "access": { "method": "manual_required", "reason": "查詢頁需輸入圖形驗證碼。程式不得辨識或繞過驗證碼，商品與條款資料需人工查詢後登錄，或向保發中心洽詢資料提供方式。", "checkedAt": "2026-12-29" },
+      "usedFor": []
+    },
+    {
+      "id": "tii-institution-list",
+      "name": "保險機構一覽表",
+      "organisation": "財團法人保險事業發展中心",
+      "url": "https://www.tii.org.tw/tii/information/information1/000009.html",
+      "machineReadableUrl": null,
+      "provides": ["本國／外國人身保險公司名單", "本國／外國財產保險公司名單"],
+      "license": "未標示開放授權。",
+      "access": { "method": "automated", "reason": "公開頁面，可定期檢查是否有更新；檔案為 XLS／PDF，內容變更後由人工核對。", "checkedAt": "2026-12-29" },
+      "usedFor": []
+    },
+    {
+      "id": "fsc",
+      "name": "金融監督管理委員會全球資訊網",
+      "organisation": "金融監督管理委員會",
+      "url": "https://www.fsc.gov.tw/",
+      "machineReadableUrl": null,
+      "provides": ["法規與函令", "新聞稿", "裁罰資訊"],
+      "license": "政府網站資料開放宣告（以網站公告為準）。",
+      "access": { "method": "manual_required", "reason": "2026-12-29 以程式連線回應 403（拒絕自動連線）。不變更連線身分重試，需人工瀏覽。", "checkedAt": "2026-12-29" },
+      "usedFor": []
+    },
+    {
+      "id": "fsc-ib",
+      "name": "保險局全球資訊網",
+      "organisation": "金融監督管理委員會保險局",
+      "url": "https://www.ib.gov.tw/",
+      "machineReadableUrl": null,
+      "provides": ["保險公司聯絡資料", "保險商品相關規範", "公告"],
+      "license": "政府網站資料開放宣告（以網站公告為準）。",
+      "access": { "method": "manual_required", "reason": "2026-12-29 以程式連線回應 403（拒絕自動連線）。需人工瀏覽。", "checkedAt": "2026-12-29" },
+      "usedFor": []
+    },
+    {
+      "id": "fsc-ib-ins-info",
+      "name": "保險業公開資訊觀測站",
+      "organisation": "金融監督管理委員會保險局",
+      "url": "https://ins-info.ib.gov.tw/",
+      "machineReadableUrl": null,
+      "provides": ["各保險公司公開資訊", "依商品代號或名稱查詢商品"],
+      "license": "未確認。",
+      "access": { "method": "manual_required", "reason": "2026-12-29 以程式無法建立連線。需人工瀏覽確認查詢方式與使用條款。", "checkedAt": "2026-12-29" },
+      "usedFor": []
+    },
+    {
+      "id": "lia-roc",
+      "name": "中華民國人壽保險商業同業公會",
+      "organisation": "中華民國人壽保險商業同業公會",
+      "url": "https://www.lia-roc.org.tw/",
+      "machineReadableUrl": null,
+      "provides": ["會員公司名單", "各壽險公司資訊公開入口", "示範條款與自律規範"],
+      "license": "未標示開放授權。",
+      "access": { "method": "automated", "reason": "首頁可公開讀取，robots.txt 未禁止；目前只檢查頁面是否有變動，內容由人工核對。", "checkedAt": "2026-12-29" },
+      "usedFor": []
+    },
+    {
+      "id": "nlia",
+      "name": "中華民國產物保險商業同業公會",
+      "organisation": "中華民國產物保險商業同業公會",
+      "url": "https://www.nlia.org.tw/",
+      "machineReadableUrl": null,
+      "provides": ["會員公司資訊", "產險示範條款", "自律規範"],
+      "license": "未標示開放授權。",
+      "access": { "method": "automated", "reason": "首頁可公開讀取，robots.txt 未禁止；目前只檢查頁面是否有變動，內容由人工核對。", "checkedAt": "2026-12-29" },
+      "usedFor": []
+    },
+    {
+      "id": "insurer-official-sites",
+      "name": "各保險公司官方網站「資訊公開」專區",
+      "organisation": "各壽險及產險公司",
+      "url": null,
+      "machineReadableUrl": null,
+      "provides": ["現售商品清單", "保單條款 PDF", "商品說明", "停售商品（部分公司）"],
+      "license": "各公司網站使用條款；條款文件著作權屬各公司。",
+      "access": { "method": "not_checked", "reason": "每家公司的網站結構與使用條款不同，需逐家確認是否允許自動讀取；確認前一律以人工取得，App 只連結官方 PDF 網址，不轉載全文。", "checkedAt": null },
+      "usedFor": []
+    }
+  ]
+}

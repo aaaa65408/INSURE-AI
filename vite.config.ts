@@ -11,6 +11,7 @@ export const alias = {
 };
 
 export default defineConfig({
+  // `public/public-data` is the copy of the public data shipped inside the app (written by `npm run data:manifest`).
   plugins: [react()],
   resolve: { alias },
   server: { host: '0.0.0.0', port: 8080 },
@@ -21,7 +22,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           react: ['react', 'react-dom', 'react-router-dom'],
-          supabase: ['@supabase/supabase-js'],
         },
       },
     },

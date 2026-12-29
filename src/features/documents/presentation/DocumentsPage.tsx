@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DOCUMENT_TYPE_LABEL, OCR_STATUS, REVIEW_STATE } from '@features/documents/application/uploadRules';
-import { documentRepository, isDocumentsMock } from '@features/documents/data/documentsContainer';
+import { documentRepository } from '@features/documents/data/documentsContainer';
 import type { DocumentStatus } from '@features/documents/domain/documentModels';
 import { UploadSheet } from '@features/documents/presentation/UploadSheet';
 import { useAsync } from '@shared/hooks/useAsync';
 import { useOverlayRoute } from '@shared/hooks/useOverlayRoute';
 import { routes } from '@shared/navigation/routes';
 import { Button } from '@shared/ui/Button';
-import { MockDataNote } from '@shared/ui/Content';
+import { MockDataNote, Notice } from '@shared/ui/Content';
 import { Icon } from '@shared/ui/Icon';
 import { SearchBox } from '@shared/ui/SearchBox';
 import { AsyncView, EmptyState } from '@shared/ui/States';
@@ -55,7 +55,8 @@ export function DocumentsPage() {
           </Chip>
         ))}
       </div>
-      {isDocumentsMock ? <MockDataNote text="示範文件，上傳不會送出檔案" /> : <p className="muted small">清單為這台裝置上傳過的文件</p>}
+      <MockDataNote text="本機試用：檔案不會上傳、不會雲端同步，辨識結果為示範內容" />
+      <Notice tone="warn">文件儲存與 OCR 尚未完成。請勿放入客戶個資或私人保單；這裡只記錄檔名，資料只留在這台裝置。</Notice>
 
       <AsyncView state={request.state} onRetry={request.reload} loadingLabel="正在載入文件…" loadingRows={4}>
         {({ documents }) => {

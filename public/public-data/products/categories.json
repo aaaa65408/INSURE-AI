@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "categories",
+  "recordKind": "official",
+  "updatedAt": "2026-12-29",
+  "note": "App 使用的險種分類代碼，非官方分類表。",
+  "records": [
+    {
+      "id": "cat-med",
+      "code": "MED",
+      "name": "醫療"
+    },
+    {
+      "id": "cat-ci",
+      "code": "CI",
+      "name": "重疾"
+    },
+    {
+      "id": "cat-reimb",
+      "code": "REIMB",
+      "name": "實支"
+    },
+    {
+      "id": "cat-cancer",
+      "code": "CANCER",
+      "name": "癌症"
+    },
+    {
+      "id": "cat-acc",
+      "code": "ACC",
+      "name": "意外"
+    },
+    {
+      "id": "cat-ltc",
+      "code": "LTC",
+      "name": "長照"
+    }
+  ]
+}

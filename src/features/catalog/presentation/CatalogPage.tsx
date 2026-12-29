@@ -1,5 +1,5 @@
 import { Outlet, useParams, useSearchParams } from 'react-router-dom';
-import { catalogService, isCatalogMock } from '@features/catalog/data/catalogContainer';
+import { catalogService } from '@features/catalog/data/catalogContainer';
 import type { SalesState } from '@features/catalog/domain/catalogModels';
 import { ProductFilters, type FilterValues } from '@features/catalog/presentation/ProductFilters';
 import { ProductList } from '@features/catalog/presentation/ProductList';
@@ -54,14 +54,20 @@ export function CatalogPage() {
           values={values}
           onChange={(patch) => update({ category: patch.categoryCode ?? values.categoryCode, company: patch.companyName ?? values.companyName, status: patch.status ?? values.status })}
         />
-        {isCatalogMock && <MockDataNote />}
+        {search.status === 'success' && search.items.some((item) => item.sample) && (
+          <MockDataNote text="商品為虛構示範；真實商品尚待從官方來源登錄" />
+        )}
 
         {search.status === 'loading' && <LoadingState label="正在查詢商品…" rows={4} />}
         {search.status === 'error' && <ErrorState error={search.error} onRetry={search.reload} />}
         {search.status === 'success' && search.items.length === 0 && (
           <EmptyState
-            title="找不到符合的商品"
-            text="請換個關鍵字，或放寬險種、公司與銷售狀態條件。"
+            title={values.companyName ? '尚未收錄這家公司的商品' : '找不到符合的商品'}
+            text={
+              values.companyName
+                ? '公司名單來自官方開放資料；商品與條款需從保發中心「保險商品查詢」等官方來源人工取得後登錄，目前尚未收錄。'
+                : '請換個關鍵字，或放寬險種、公司與銷售狀態條件。'
+            }
             action={
               <Button variant="secondary" size="sm" onClick={() => setParams(new URLSearchParams(), { replace: true })}>
                 清除條件

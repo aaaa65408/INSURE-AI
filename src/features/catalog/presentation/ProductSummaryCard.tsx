@@ -1,13 +1,32 @@
+import type { ReactNode } from 'react';
 import type { ProductOverview } from '@features/catalog/application/CatalogService';
-import { toSalesState } from '@features/catalog/domain/catalogModels';
+import { toSalesState, type RecordSource, type Verification } from '@features/catalog/domain/catalogModels';
 import { gapAware, SALES_STATE } from '@features/catalog/presentation/catalogLabels';
-import { isCatalogMock } from '@features/catalog/data/catalogContainer';
 import { routes } from '@shared/navigation/routes';
 import { AddToCompareButton, BookmarkButton } from '@shared/ui/Actions';
 import { ButtonLink } from '@shared/ui/Button';
 import { DefList, type DefItem } from '@shared/ui/Pieces';
 import { Tag } from '@shared/ui/Tag';
 import { formatDate } from '@shared/utils/format';
+
+const VERIFICATION_LABEL: Record<Verification, string> = {
+  official_source: '取自官方來源，尚未逐筆核對',
+  verified: '已核實',
+  pending_review: '待審核',
+  unverified: '尚未核實',
+  sample: '示範資料，非真實商品',
+};
+
+function sourceValue(source: RecordSource): ReactNode {
+  if (source.sample) return '示範資料';
+  const link = source.officialPdfUrl ?? source.sourceUrl;
+  if (!link) return '官方公開資料';
+  return (
+    <a href={link} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>
+      {source.officialPdfUrl ? '官方條款 PDF' : '官方來源網頁'}
+    </a>
+  );
+}
 
 /** 基本資料 + actions. Missing facts are shown as 未知 / 查無資料 / 不適用. */
 export function ProductSummaryCard({ overview }: { overview: ProductOverview }) {
@@ -24,7 +43,9 @@ export function ProductSummaryCard({ overview }: { overview: ProductOverview }) 
     { term: '銷售狀態', value: sales.label },
     { term: '開始銷售', value: firstDate.text, gap: firstDate.gap },
     { term: '停止銷售', value: lastDate.text, gap: lastDate.gap },
-    { term: '資料來源', value: isCatalogMock ? '示範資料' : '已核實商品目錄' },
+    { term: '資料來源', value: sourceValue(detail.source) },
+    { term: '核實狀態', value: VERIFICATION_LABEL[detail.source.verification], gap: detail.source.verification !== 'verified' },
+    { term: '最後更新', value: detail.source.lastUpdated ? formatDate(detail.source.lastUpdated) : '未知', gap: !detail.source.lastUpdated },
   ];
 
   return (

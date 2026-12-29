@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { canStartOcr, DOCUMENT_TYPE_LABEL, OCR_STATUS, REVIEW_STATE } from '@features/documents/application/uploadRules';
-import { documentRepository, isDocumentsMock } from '@features/documents/data/documentsContainer';
+import { documentRepository } from '@features/documents/data/documentsContainer';
 import { DocumentPageViewer } from '@features/documents/presentation/DocumentPageViewer';
 import { errorMessage } from '@shared/errors/errorMessage';
 import { useAsync } from '@shared/hooks/useAsync';
@@ -39,7 +39,7 @@ export function DocumentDetailPage() {
 
   return (
     <div className="page">
-      {isDocumentsMock && <MockDataNote text="示範文件與示範辨識結果，不是正式資料" />}
+      <MockDataNote text="本機試用：示範辨識結果，檔案沒有上傳或雲端同步" />
       <AsyncView
         state={request.state}
         onRetry={request.reload}

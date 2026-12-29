@@ -1,20 +1,11 @@
 const raw = import.meta.env;
 
+const DEFAULT_PUBLIC_DATA_URL = 'https://raw.githubusercontent.com/aaaa65408/INSURE-AI/main/data';
+
+/** Public settings only. The app needs none of them to start: every value has a working default. */
 export const env = {
   appName: raw.VITE_APP_NAME || 'INSURE AI',
-  apiBaseUrl: (raw.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, ''),
-  supabaseUrl: (raw.VITE_SUPABASE_URL ?? '').trim(),
-  supabaseAnonKey: (raw.VITE_SUPABASE_ANON_KEY ?? '').trim(),
+  /** Folder of public product data on GitHub. `off` keeps the app on the copy shipped inside it. */
+  publicDataUrl:
+    raw.VITE_PUBLIC_DATA_URL === 'off' ? '' : (raw.VITE_PUBLIC_DATA_URL || DEFAULT_PUBLIC_DATA_URL).trim().replace(/\/+$/, ''),
 } as const;
-
-/** True when the app is built against the real backend API. */
-export const isApiConfigured = env.apiBaseUrl.length > 0;
-
-/** True when the real sign-in provider is available. */
-export const isAuthConfigured = env.supabaseUrl.length > 0 && env.supabaseAnonKey.length > 0;
-
-/**
- * Explicit opt-in to the demo account. It only takes effect on the local dev server:
- * the auth container also requires `import.meta.env.DEV`, which is false in every build.
- */
-export const isDemoAuthRequested = raw.VITE_ENABLE_DEMO_AUTH === 'true';

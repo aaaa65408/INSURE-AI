@@ -5,9 +5,11 @@ One repository for the whole product:
 | Folder | What it is |
 | --- | --- |
 | `/` (this folder: `src/`, `android/`, `ios/`, `index.html`, `package.json`) | Web, Android and iOS client. React 19 + TypeScript + Vite + Capacitor 7. |
-| `backend/api` | Fastify API. Its own `package.json`, `tsconfig.json` and tests; deployed to Render. |
+| `data/` | Public insurance data as JSON (companies, products, clause documents, product history, sources, update log). The app reads it from GitHub. |
+| `scripts/data/` | Collect, check sources, build the manifest and validate `data/`. |
+| `backend/api` | Fastify API from the earlier Supabase design. Kept for reference; **not used or deployed in phase 1**. |
 | `packages/*` | Domain modules (search, medical, claims, comparison, document ingestion, product history). |
-| `supabase/` | SQL migrations, seed and smoke test for the Supabase database. Files only; nothing here runs automatically. |
+| `supabase/` | SQL migrations from the earlier design. Historical reference only; phase 1 does not deploy Supabase. |
 | `docs/` | Architecture rules, data governance, integration status and sprint notes. |
 
 The client follows `docs/ARCHITECTURE_RULES.md`
@@ -87,83 +89,97 @@ With a `bun.lock` they install with Bun, with a `package-lock.json` with `npm ci
 The hardware back key steps back through history (sheets and drawers are history entries, so they close first)
 and leaves the app only from the first screen. Safe-area insets are applied to the top bar, bottom navigation and sheets.
 
-## Configuration (`.env`, public values only)
+## Phase 1: no Supabase, no sign-in, no paid service
 
-Copy `.env.example` to `.env`. Every `VITE_` value is bundled into the app, so only public values belong here
-(never the Supabase `service_role` key or a database password).
+The app starts and works with **no environment variable, key, account or server**. The Supabase SDK, the sign-in
+and sign-up flow, the session checks, the API client and the storage upload adapter were removed from the client.
+The display name, favourites, recent items, claim drafts and settings stay on the device.
+
+| What | State in phase 1 |
+| --- | --- |
+| Insurer list | Real: 52 head offices from the government open-data set, refreshed by GitHub Actions. |
+| Product search, filters by insurer / category / on sale or discontinued, product history, date lookup | Working on the public data files. The 8 products in them are **fictional samples** marked 「示範資料」; no real product has been entered yet. |
+| Clause reader, comparison, AI assistant, claim analysis, medical, regulations, global search | Screens work on sample content, labelled 「示範資料」. |
+| Documents and OCR | Local trial only: the file name is recorded on the device, nothing is uploaded or synced, OCR output is sample text. Do not put customer data in it. |
+| Accounts, cloud sync, private policy storage | Not built. |
+
+## Public data (`data/`)
+
+Public information only. **Never put customer data, private policies or any personal document in this repository.**
+`npm run data:validate` rejects records with fields such as `policyNumber`, `insured…`, `customer…`.
+
+```
+data/
+  manifest.json             files the app downloads, with a SHA-256 each (generated)
+  companies/*.json          insurers            official.json is generated from open data; sample.json is fictional
+  products/*.json           products            + categories.json (category codes used by the app)
+  historical-products/*.json  versions per product (sales period, wording period, reference number) and known gaps
+  clauses/*.json            clause documents per version (title, type, pages, official PDF address)
+  sources/sources.json      register of official sources and whether a program may read them
+  updates/latest.json, updates/log/YYYY-MM-DD.json   result of each check
+```
+
+Every file has the same envelope: `schemaVersion`, `kind`, `recordKind` (`official` or `sample`), `updatedAt`,
+`records`. Field-by-field description: `data/README.md`. To add an insurer's products, add
+`data/products/<company>.json`, `data/historical-products/<company>.json` and `data/clauses/<company>.json`
+with `recordKind: "official"`, then run `npm run data:manifest` and `npm run data:validate`.
+
+| Command | What it does |
+| --- | --- |
+| `npm run data:collect` | Rebuilds `data/companies/official.json` from the open-data CSV. |
+| `npm run data:check-sources` | Visits each registered source and writes `data/updates/`. |
+| `npm run data:manifest` | Rebuilds `data/manifest.json` and the copy shipped in the app (`public/public-data/`, generated). |
+| `npm run data:validate` | Checks format, references, the manifest and the shipped copy. Runs in CI. |
+| `npm run data:update` | All four in order. |
+
+### Sources and their limits (checked 2026-12-29)
+
+| Source | Program access | Used for |
+| --- | --- | --- |
+| 保險公司基本資料 open data (金管會保險局, via 保發中心 open API, Open Government Data License) | Yes | Insurer list |
+| 保發中心 保險機構一覽表, 壽險公會, 產險公會 home pages | Yes, change detection only | A changed page is flagged for a person to review |
+| 保發中心 保險商品查詢 (insprod.tii.org.tw) | **No: the query needs a CAPTCHA** | Products and clause PDFs must be looked up by a person |
+| 金管會, 保險局 websites | **No: they answer 403 to programs** | Manual |
+| 保險業公開資訊觀測站 | **No: could not be reached by a program** | Manual |
+| Insurers' own websites | Not checked, one by one | Manual until each site's terms are confirmed |
+
+The scripts read public pages with an honest user agent, follow `robots.txt`, and never retry around a refusal,
+a login or a CAPTCHA. Those sources are reported as `manual_required`. Product data is never changed
+automatically: a changed page is only a prompt for review.
+
+### Weekly update (`.github/workflows/update-public-data.yml`)
+
+Runs every Monday 03:00 Taipei time and on demand (Actions → **Update public data** → Run workflow). It collects
+the insurer list, checks the sources, rebuilds the manifest, validates, and commits `data/` if anything changed.
+It needs **Settings → Actions → General → Workflow permissions → Read and write**.
+
+### How the app reads it
+
+`src/shared/infrastructure/publicData` loads `manifest.json` from
+`https://raw.githubusercontent.com/aaaa65408/INSURE-AI/main/data`, downloads only the files whose hash changed,
+and keeps them in the device's IndexedDB. A successful check is reused for 6 hours. Offline, or before the first
+check, the app uses the device cache or the copy shipped inside the installer. The repository must be **public**
+for the app to read it; with a private repository the app stays on the shipped copy.
+個人設定 → 資料來源說明 shows which copy is in use and has 「立即檢查更新」.
+
+## Configuration (`.env`, optional)
+
+Nothing is required. `.env.example` lists the two optional public values:
 
 | Variable | Effect |
 | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Required for sign-in (Supabase e-mail and password) and signed file uploads. |
-| `VITE_API_BASE_URL` | Backend API on Render. Product catalogue, profile (`/api/v1/auth/me`), documents and OCR use it. |
-| `VITE_ENABLE_DEMO_AUTH` | `true` enables a demo account on the local dev server only. Every build ignores it. |
+| `VITE_APP_NAME` | Name shown in the app. Default `INSURE AI`. |
+| `VITE_PUBLIC_DATA_URL` | Another address for the public data folder, or `off` to use only the shipped copy. |
 
-Sign-in fails closed. When the two Supabase values are missing, the sign-in page says
-「尚未連接資料庫，無法登入」, the form is disabled and no account is accepted. The demo account is never part of
-a build (`npm run build`, Android, iOS); it exists only under `npm run dev` with `VITE_ENABLE_DEMO_AUTH=true`.
+The GitHub Actions installers need no variables or secrets for the web build.
 
-Screens without a live source (AI answers, search, medical, claims, comparison, regulations, and the catalogue and
-documents while `VITE_API_BASE_URL` is empty) use sample data with fictional insurers and carry a 「示範資料」 label.
+## Earlier Supabase design (reference only)
 
-### Values for the GitHub Actions installers
-
-`build-installers.yml` passes these three names to the web build. Add them in GitHub →
-**Settings → Secrets and variables → Actions**, on the **Variables** tab (they are public values) or as
-repository secrets; a variable wins when both exist.
-
-| Name | Where to get it |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Supabase dashboard → Project Settings → API → Project URL. |
-| `VITE_SUPABASE_ANON_KEY` | Same page → Project API keys → `anon` `public`. Not the `service_role` key. |
-| `VITE_API_BASE_URL` | The Render service URL of the backend, without a trailing slash. |
-
-When they are missing the run still succeeds with a warning, but the installer it produces cannot sign anyone in.
-
-## Backend API (`backend/api`)
-
-The API is independent of the client: install, test and run it from its own folder.
-
-```bash
-cd backend/api
-cp .env.example .env      # fill in SUPABASE_URL and SUPABASE_ANON_KEY (server side, never committed)
-npm install
-npm test                  # Vitest, tests/ only
-npm run dev               # http://127.0.0.1:3000, GET /health
-```
-
-| Variable | Meaning |
-| --- | --- |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | The same Supabase project the client signs in to. The API calls it with the signed-in user's token, so row-level security applies. |
-| `PORT` | Port to listen on (default 3000). Render sets it. |
-| `HOST` | Address to bind (default `127.0.0.1`). Must be `0.0.0.0` on Render. |
-| `LOG_LEVEL` | Log level (default `info`). |
-
-### Deploying to Render
-
-Create a **Web Service** from this repository with:
-
-| Setting | Value |
-| --- | --- |
-| Root Directory | `backend/api` (the API's `package.json` lives there, not in `backend/`) |
-| Runtime | Node 22 |
-| Build Command | `npm install --include=dev` |
-| Start Command | `npx tsx src/server.ts` |
-| Health Check Path | `/health` |
-| Environment | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `HOST=0.0.0.0` |
-
-Then put the service URL in `VITE_API_BASE_URL` for the client (see above).
-
-Known state of the API code, unchanged from the original monorepo: `npm run build` / `npm run typecheck` stop on
-type errors in `import-row-schema.ts`, `catalog-route.ts` and `error-handler.ts`, and `npm run lint` cannot parse
-TypeScript because the ESLint config has no TypeScript parser. That is why the start command above runs the source
-with `tsx`. Once those are fixed, switch to Build `npm install --include=dev && npm run build` and Start `npm start`.
-
-### Database (`supabase/`)
-
-`supabase/migrations` is the migration sequence for your own Supabase project. Nothing in this repository applies
-it. Review it and try it on a disposable Supabase project first (see `docs/integration/MIGRATION_NOTES.md` and
-`docs/integration/STATUS.md`), then apply it yourself with the Supabase CLI or SQL editor.
-Never put the `service_role` key in the client.
+`backend/api` and `supabase/migrations` are kept unchanged from the earlier design and are not part of phase 1:
+do not deploy them, and the app does not call them. `backend/api` still needs `SUPABASE_URL` and
+`SUPABASE_ANON_KEY` to start, and its `npm run build` / `npm run lint` fail as they did in the original monorepo.
+Any future private feature (accounts, personal policies, real OCR) needs secure private storage and access
+control first; that is a separate decision.
 
 ## Structure
 
@@ -180,7 +196,6 @@ activity log, version picker, session), which `src/app/bootstrap/AppProviders.ts
 
 | Path | Screen | Data |
 | --- | --- | --- |
-| `/sign-in` | 登入（過期提示、登入後回原頁） | Supabase Auth (refused when not configured) |
 | `/` | 首頁 | recents, favorites, claims (device) |
 | `/search?q=&tab=` | 全域搜尋結果（全部／商品／條款／疾病） | mock |
 | `/catalog`, `/catalog/:productId` | 保單查詢、商品詳情、依日期找適用版本 | API `catalog/*` / mock; history gaps and documents mock |
@@ -202,5 +217,5 @@ font size preference scales the root font size. No Tailwind or UI library. The r
 
 ## Not included
 
-Reviewer workbench and role management; signing keys and store listings. 
+Accounts, sign-in and cloud sync; real product and clause data; reviewer workbench and role management; signing keys and store listings. 
 Never commit secrets.

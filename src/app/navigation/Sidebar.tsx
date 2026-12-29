@@ -35,11 +35,11 @@ export function Sidebar({ tray }: { tray?: ReactNode }) {
           <Link className="sidebar__link" to={routes.settings} aria-current={pathname === routes.settings ? 'page' : undefined}>
             個人設定
           </Link>
-          <Link className="sidebar__user" to={routes.settings} aria-label={`目前帳號：${user?.displayName ?? user?.email ?? '未命名'}`}>
+          <Link className="sidebar__user" to={routes.settings} aria-label={`目前使用者：${user?.displayName ?? '未命名'}`}>
             <span className="sidebar__avatar" aria-hidden="true">
               {userInitial(user)}
             </span>
-            <span className="truncate">{user?.displayName || user?.email || '未設定名稱'}</span>
+            <span className="truncate">{user?.displayName || '未設定名稱'}</span>
           </Link>
         </div>
       </div>

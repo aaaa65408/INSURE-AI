@@ -1,15 +1,15 @@
 import { useEffect, type ReactNode } from 'react';
-import { AuthSessionProvider, createAuthContainer } from '@features/auth';
 import { ProductVersionPicker } from '@features/catalog';
 import { CompareTrayProvider } from '@features/compare';
 import { ActivityLogProvider } from '@features/dashboard';
 import { FavoritesProvider } from '@features/favorites';
+import { createProfileContainer, LocalProfileProvider } from '@features/profile';
 import { registerAndroidBackButton } from '@shared/platform/androidBackButton';
 import { VersionPickerContext } from '@shared/ports/versionPicker';
 import { PreferencesProvider } from '@shared/theme/PreferencesProvider';
 import { ToastProvider } from '@shared/ui/Toast';
 
-const authContainer = createAuthContainer();
+const profileContainer = createProfileContainer();
 
 /** Composition root: wires feature implementations into the shared ports. */
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -18,7 +18,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <PreferencesProvider>
       <ToastProvider>
-        <AuthSessionProvider container={authContainer}>
+        <LocalProfileProvider container={profileContainer}>
           <FavoritesProvider>
             <CompareTrayProvider>
               <ActivityLogProvider>
@@ -26,7 +26,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
               </ActivityLogProvider>
             </CompareTrayProvider>
           </FavoritesProvider>
-        </AuthSessionProvider>
+        </LocalProfileProvider>
       </ToastProvider>
     </PreferencesProvider>
   );

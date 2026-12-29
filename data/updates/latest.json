@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "update-run",
+  "ranAt": "2026-12-29T08:59:29.960Z",
+  "results": [
+    {
+      "sourceId": "tii-open-data-k106",
+      "url": "https://openapi.tii.org.tw/TIIOpenData/API/CSV_EXPORT?TableID=K106",
+      "outcome": "first_seen",
+      "httpStatus": 200,
+      "contentSha256": "28cfef3b87b2a3b0d72d929cd654ad3eb0e064e0877e1537d8dc533338ff8daa",
+      "note": null
+    },
+    {
+      "sourceId": "tii-insprod",
+      "url": "https://insprod.tii.org.tw/",
+      "outcome": "manual_required",
+      "httpStatus": null,
+      "contentSha256": null,
+      "note": "查詢頁需輸入圖形驗證碼。程式不得辨識或繞過驗證碼，商品與條款資料需人工查詢後登錄，或向保發中心洽詢資料提供方式。"
+    },
+    {
+      "sourceId": "tii-institution-list",
+      "url": "https://www.tii.org.tw/tii/information/information1/000009.html",
+      "outcome": "first_seen",
+      "httpStatus": 200,
+      "contentSha256": "de759e001d8e7d43b17e364eeb458f53e3fe31a9e1d267ccec7fba5bf28feb1c",
+      "note": null
+    },
+    {
+      "sourceId": "fsc",
+      "url": "https://www.fsc.gov.tw/",
+      "outcome": "manual_required",
+      "httpStatus": null,
+      "contentSha256": null,
+      "note": "2026-12-29 以程式連線回應 403（拒絕自動連線）。不變更連線身分重試，需人工瀏覽。"
+    },
+    {
+      "sourceId": "fsc-ib",
+      "url": "https://www.ib.gov.tw/",
+      "outcome": "manual_required",
+      "httpStatus": null,
+      "contentSha256": null,
+      "note": "2026-12-29 以程式連線回應 403（拒絕自動連線）。需人工瀏覽。"
+    },
+    {
+      "sourceId": "fsc-ib-ins-info",
+      "url": "https://ins-info.ib.gov.tw/",
+      "outcome": "manual_required",
+      "httpStatus": null,
+      "contentSha256": null,
+      "note": "2026-12-29 以程式無法建立連線。需人工瀏覽確認查詢方式與使用條款。"
+    },
+    {
+      "sourceId": "lia-roc",
+      "url": "https://www.lia-roc.org.tw/",
+      "outcome": "first_seen",
+      "httpStatus": 200,
+      "contentSha256": "9bfee53982a6567d6a44e2a637d49e9e734c211acedfa4bea5f15c3b901e8b31",
+      "note": null
+    },
+    {
+      "sourceId": "nlia",
+      "url": "https://www.nlia.org.tw/",
+      "outcome": "first_seen",
+      "httpStatus": 200,
+      "contentSha256": "abeabf8c2906ae1d2693d290cf9edd828aaaefb20cc248c3f7311dee4d48bed8",
+      "note": null
+    },
+    {
+      "sourceId": "insurer-official-sites",
+      "url": null,
+      "outcome": "manual_required",
+      "httpStatus": null,
+      "contentSha256": null,
+      "note": "每家公司的網站結構與使用條款不同，需逐家確認是否允許自動讀取；確認前一律以人工取得，App 只連結官方 PDF 網址，不轉載全文。"
+    }
+  ]
+}

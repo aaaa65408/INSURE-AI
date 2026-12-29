@@ -4,7 +4,7 @@ import { HomeRail } from '@app/navigation/HomeRail';
 import { NotFoundPage } from '@app/navigation/NotFoundPage';
 import type { RouteHandle } from '@app/navigation/routeHandle';
 import { AssistantPage } from '@features/assistant';
-import { RequireSession, SignInPage } from '@features/auth';
+import { EntryGate } from '@features/profile';
 import { CatalogPage, ProductDetailPage } from '@features/catalog';
 import { ClaimsInProgress, ClaimsListPage, ClaimWizardPage, NewClaimPage } from '@features/claims';
 import { ClauseReaderPage } from '@features/clauses';
@@ -22,7 +22,7 @@ import { routes } from '@shared/navigation/routes';
 
 const handle = (value: RouteHandle): RouteHandle => value;
 
-/** Every page inside the shell requires a session; each route tells the shell its title and tab. */
+/** No page needs an account; each route tells the shell its title and tab. */
 const shellRoutes: RouteObject[] = [
   {
     path: '/',
@@ -56,12 +56,11 @@ const shellRoutes: RouteObject[] = [
 ];
 
 export const appRoutes: RouteObject[] = [
-  { path: routes.signIn, element: <SignInPage /> },
   {
     element: (
-      <RequireSession>
+      <EntryGate>
         <AppShell />
-      </RequireSession>
+      </EntryGate>
     ),
     children: shellRoutes,
   },

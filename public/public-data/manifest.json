@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026-12-29T09:00:39.712Z",
+  "contentHash": "3b23fe2eb9ec4ea2532bf7d5b14f82a285562ea8ed581dec7885ea83eaa91ca3",
+  "files": [
+    {
+      "path": "companies/official.json",
+      "kind": "companies",
+      "recordKind": "official",
+      "sha256": "02d4ebe4eb869c44570a28e959eb881a51462fe2aca0b721ea9e9a201007f63d",
+      "bytes": 26696,
+      "records": 52
+    },
+    {
+      "path": "companies/sample.json",
+      "kind": "companies",
+      "recordKind": "sample",
+      "sha256": "ffee00ee8921109f96ebcef8edb04aa19394aa4ef140e8116015d3bc66ca8816",
+      "bytes": 1611,
+      "records": 4
+    },
+    {
+      "path": "products/categories.json",
+      "kind": "categories",
+      "recordKind": "official",
+      "sha256": "21249dcd741ead5c92568aeb73594a5b561c28b2fc36a4d565bfeb8cde4c1332",
+      "bytes": 682,
+      "records": 6
+    },
+    {
+      "path": "products/sample.json",
+      "kind": "products",
+      "recordKind": "sample",
+      "sha256": "3d81362ad7bf2ad3755a15cce23247d68695bf6ae45fa0911671c2a688883df5",
+      "bytes": 4583,
+      "records": 8
+    },
+    {
+      "path": "historical-products/sample.json",
+      "kind": "historical-products",
+      "recordKind": "sample",
+      "sha256": "414f3a8915f3c0d2ae180a5b9048b601b299fb52c7c30359952e3341e2f03858",
+      "bytes": 10382,
+      "records": 15
+    },
+    {
+      "path": "clauses/sample.json",
+      "kind": "clauses",
+      "recordKind": "sample",
+      "sha256": "8c90771882424c4d822421379f94f78b701bb582fa49bf54f96c13796e4dce63",
+      "bytes": 10686,
+      "records": 22
+    }
+  ]
+}

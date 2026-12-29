@@ -1,0 +1,48 @@
+name: Update public data
+# Checks the registered official sources once a week and records the result under data/updates/.
+# It reads public pages only. Sources that need a person (CAPTCHA, refusal, login) are reported, never worked around.
+on:
+  schedule:
+    - cron: '0 19 * * 0' # Mondays 03:00 Taipei time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-public-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate the client
+        run: |
+          if [ -f apps/android-client/package.json ]; then echo "APP_DIR=apps/android-client" >> "$GITHUB_ENV"; else echo "APP_DIR=." >> "$GITHUB_ENV"; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect, check sources, rebuild the manifest and validate
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          node scripts/data/collect-companies.mjs
+          node scripts/data/check-sources.mjs
+          node scripts/data/build-manifest.mjs
+          node scripts/data/validate.mjs
+      - name: Summarise the run
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          {
+            echo "### Official sources"
+            echo '```'
+            node -e "for (const r of require('./data/updates/latest.json').results) console.log(r.outcome.padEnd(18), r.sourceId)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the result
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Update public data ($(date -u +%F))"
+          git push

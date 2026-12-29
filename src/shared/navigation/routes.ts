@@ -8,7 +8,6 @@ const withQuery = (path: string, query: Record<string, string | undefined>): str
 /** Single place for in-app paths so features can link to each other without importing each other. */
 export const routes = {
   home: '/',
-  signIn: '/sign-in',
   recent: '/recent',
   search: (q?: string, tab?: string) => withQuery('/search', { q, tab }),
   catalog: '/catalog',
