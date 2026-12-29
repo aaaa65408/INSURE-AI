@@ -6,6 +6,7 @@ import { RecentList } from '@features/dashboard/presentation/RecentList';
 import { useMediaQuery, WIDE_QUERY } from '@shared/hooks/useMediaQuery';
 import { routes } from '@shared/navigation/routes';
 import { useSession } from '@shared/session/session';
+import { MockDataNote } from '@shared/ui/Content';
 import { Icon, type IconName } from '@shared/ui/Icon';
 import { SectionTitle } from '@shared/ui/Pieces';
 import { SearchBox } from '@shared/ui/SearchBox';
@@ -64,6 +65,8 @@ export function DashboardPage({ favorites, claimsInProgress }: DashboardPageProp
           </Link>
         ))}
       </nav>
+
+      <MockDataNote text="最近查詢、收藏與理賠分析含示範內容，不是正式資料" />
 
       <section aria-label="最近查詢">
         <SectionTitle title="最近查詢" actionLabel="全部" actionTo={routes.recent} />

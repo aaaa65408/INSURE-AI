@@ -83,8 +83,8 @@ button.list-row:hover { background: var(--surface-2); }
 .notice--ok { background: var(--ok-soft); }
 .notice--ok svg { color: var(--ok); }
 
-.mock-note { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
-.mock-note::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.mock-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+.mock-note__tag { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--warn); color: var(--warn); font-weight: 700; line-height: 1.4; }
 
 .app-icon { display: block; flex-shrink: 0; object-fit: cover; background: var(--brand-soft); outline: 1px solid rgba(15, 42, 92, 0.05); outline-offset: -1px; }
 

@@ -79,13 +79,35 @@ and leaves the app only from the first screen. Safe-area insets are applied to t
 
 ## Configuration (`.env`, public values only)
 
-| Variable | Effect when set |
-| --- | --- |
-| `VITE_API_BASE_URL` | Product catalogue, profile (`/api/v1/auth/me`), documents and OCR use the API. |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Real sign-in and signed file uploads. |
+Copy `.env.example` to `.env`. Every `VITE_` value is bundled into the app, so only public values belong here
+(never the Supabase `service_role` key or a database password).
 
-With nothing set the app runs in demo mode: demo sign-in (any e-mail, 6+ characters), sample data with fictional
-insurers, everything stored on the device. Screens that use sample data say so.
+| Variable | Effect |
+| --- | --- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Required for sign-in (Supabase e-mail and password) and signed file uploads. |
+| `VITE_API_BASE_URL` | Backend API on Render. Product catalogue, profile (`/api/v1/auth/me`), documents and OCR use it. |
+| `VITE_ENABLE_DEMO_AUTH` | `true` enables a demo account on the local dev server only. Every build ignores it. |
+
+Sign-in fails closed. When the two Supabase values are missing, the sign-in page says
+「尚未連接資料庫，無法登入」, the form is disabled and no account is accepted. The demo account is never part of
+a build (`npm run build`, Android, iOS); it exists only under `npm run dev` with `VITE_ENABLE_DEMO_AUTH=true`.
+
+Screens without a live source (AI answers, search, medical, claims, comparison, regulations, and the catalogue and
+documents while `VITE_API_BASE_URL` is empty) use sample data with fictional insurers and carry a 「示範資料」 label.
+
+### Values for the GitHub Actions installers
+
+`build-installers.yml` passes these three names to the web build. Add them in GitHub →
+**Settings → Secrets and variables → Actions**, on the **Variables** tab (they are public values) or as
+repository secrets; a variable wins when both exist.
+
+| Name | Where to get it |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase dashboard → Project Settings → API → Project URL. |
+| `VITE_SUPABASE_ANON_KEY` | Same page → Project API keys → `anon` `public`. Not the `service_role` key. |
+| `VITE_API_BASE_URL` | The Render service URL of the backend, without a trailing slash. |
+
+When they are missing the run still succeeds with a warning, but the installer it produces cannot sign anyone in.
 
 ## Structure
 
@@ -102,7 +124,7 @@ activity log, version picker, session), which `src/app/bootstrap/AppProviders.ts
 
 | Path | Screen | Data |
 | --- | --- | --- |
-| `/sign-in` | 登入（過期提示、登入後回原頁） | Supabase Auth / demo |
+| `/sign-in` | 登入（過期提示、登入後回原頁） | Supabase Auth (refused when not configured) |
 | `/` | 首頁 | recents, favorites, claims (device) |
 | `/search?q=&tab=` | 全域搜尋結果（全部／商品／條款／疾病） | mock |
 | `/catalog`, `/catalog/:productId` | 保單查詢、商品詳情、依日期找適用版本 | API `catalog/*` / mock; history gaps and documents mock |

@@ -103,7 +103,7 @@ export function ComparePage() {
               }}
             />
           </div>
-          <MockDataNote text="示範比較資料，尚未連接正式的條款比較服務" />
+          <MockDataNote text="尚未連接正式的條款比較服務" />
           <AsyncView state={comparison.state} onRetry={comparison.reload} loadingLabel="正在比較條款依據…" loadingRows={4}>
             {(result) =>
               result && (

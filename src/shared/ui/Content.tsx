@@ -100,8 +100,13 @@ export function LicenseNotice({ sourceUrl }: { sourceUrl?: string | null }) {
 }
 
 /** Marks screens that run on sample data so nothing is mistaken for live data. */
-export function MockDataNote({ text = '示範資料，尚未連接正式資料來源' }: { text?: string }) {
-  return <p className="mock-note">{text}</p>;
+export function MockDataNote({ text = '尚未連接正式資料來源' }: { text?: string }) {
+  return (
+    <p className="mock-note">
+      <span className="mock-note__tag">示範資料</span>
+      {text}
+    </p>
+  );
 }
 
 export function OfflineBanner() {

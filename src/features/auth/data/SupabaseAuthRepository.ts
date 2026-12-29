@@ -6,7 +6,13 @@ import { getSupabaseClient } from '@shared/infrastructure/supabase/supabaseClien
 export class SupabaseAuthRepository implements AuthRepository, SessionSource {
   async signIn(credentials: SignInCredentials): Promise<AuthenticatedUser> {
     const { data, error } = await getSupabaseClient().auth.signInWithPassword(credentials);
-    if (error || !data.user) throw new Error('INVALID_CREDENTIALS');
+    if (error) {
+      if (error.code === 'email_not_confirmed') throw new Error('EMAIL_NOT_CONFIRMED');
+      // No HTTP answer (offline, wrong project URL) or a server fault is not a wrong password.
+      if (!error.status || error.status >= 500) throw new Error('AUTH_SERVICE_UNREACHABLE');
+      throw new Error('INVALID_CREDENTIALS');
+    }
+    if (!data.user || !data.session) throw new Error('INVALID_CREDENTIALS');
     return { id: data.user.id, email: data.user.email ?? credentials.email };
   }
 

@@ -20,7 +20,9 @@ export type SessionStatus = 'loading' | 'signed-out' | 'signed-in' | 'expired';
 export interface SessionValue {
   readonly status: SessionStatus;
   readonly user: SessionUser | null;
-  /** True when sign-in runs on the built-in demo account instead of the real provider. */
+  /** False when the build has no sign-in provider: nobody can sign in. */
+  readonly authAvailable: boolean;
+  /** True only on the local dev server with the demo account switched on. */
   readonly isDemo: boolean;
   updateDisplayName(displayName: string): Promise<void>;
   signOut(): Promise<void>;
@@ -29,7 +31,8 @@ export interface SessionValue {
 const noSession: SessionValue = {
   status: 'signed-out',
   user: null,
-  isDemo: true,
+  authAvailable: false,
+  isDemo: false,
   updateDisplayName: () => Promise.reject(new Error('SESSION_NOT_AVAILABLE')),
   signOut: () => Promise.resolve(),
 };

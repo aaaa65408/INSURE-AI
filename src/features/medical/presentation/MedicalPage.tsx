@@ -39,7 +39,7 @@ export function MedicalPage() {
           </Chip>
         ))}
       </div>
-      <MockDataNote text="示範資料，尚未匯入經授權的醫療代碼資料" />
+      <MockDataNote text="尚未匯入經授權的醫療代碼資料" />
 
       {!normalized ? (
         <EmptyState

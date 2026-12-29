@@ -13,7 +13,7 @@ import { Field } from '@shared/ui/Field';
 import '@features/auth/presentation/auth.css';
 
 export function SignInPage() {
-  const { status, isDemo } = useSession();
+  const { status, isDemo, authAvailable } = useSession();
   const { signIn } = useAuthActions();
   const location = useLocation();
   const state = (location.state ?? null) as SignInLocationState | null;
@@ -29,6 +29,7 @@ export function SignInPage() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (!authAvailable) return;
     setError(null);
     setBusy(true);
     try {
@@ -55,6 +56,12 @@ export function SignInPage() {
           <Notice tone="warn">登入已過期，請重新登入。登入後會回到您剛才的頁面。</Notice>
         )}
 
+        {!authAvailable && (
+          <Notice tone="warn">
+            尚未連接資料庫，無法登入。這個版本沒有設定登入服務，任何帳號密碼都不會被接受；請安裝已連接資料庫的版本，或聯絡系統管理員。
+          </Notice>
+        )}
+
         <form className="stack stack--sm" onSubmit={submit} noValidate>
           <Field label="電子郵件">
             {(props) => (
@@ -65,6 +72,7 @@ export function SignInPage() {
                 autoComplete="username"
                 inputMode="email"
                 placeholder="name@example.com"
+                disabled={!authAvailable}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
               />
@@ -77,6 +85,7 @@ export function SignInPage() {
                 className="input"
                 type="password"
                 autoComplete="current-password"
+                disabled={!authAvailable}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
               />
@@ -87,14 +96,14 @@ export function SignInPage() {
               {error}
             </p>
           )}
-          <Button type="submit" block disabled={busy}>
+          <Button type="submit" block disabled={busy || !authAvailable}>
             {busy ? '登入中…' : '登入'}
           </Button>
         </form>
 
         {isDemo && (
           <Notice tone="info">
-            目前是示範模式，尚未連接正式登入服務。輸入任一電子郵件與密碼即可進入，請勿輸入真實密碼。
+            目前是本機開發的示範模式，尚未連接正式登入服務。輸入任一電子郵件與密碼即可進入，請勿輸入真實密碼。正式版本不會有這個模式。
           </Notice>
         )}
         <p className="muted small">AI 分析僅供參考，不是保險公司的正式決定。</p>

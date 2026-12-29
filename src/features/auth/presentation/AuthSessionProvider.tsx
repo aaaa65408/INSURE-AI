@@ -21,7 +21,9 @@ export function useAuthActions(): AuthActions {
 const RECHECK_MS = 60_000;
 
 export function AuthSessionProvider({ container, children }: { container: AuthContainer; children: ReactNode }) {
-  const { service, consent, isDemo } = container;
+  const { service, consent, mode } = container;
+  const isDemo = mode === 'demo';
+  const authAvailable = mode !== 'unavailable';
   const [status, setStatus] = useState<SessionStatus>('loading');
   const [user, setUser] = useState<SessionUser | null>(null);
   const [consentTick, setConsentTick] = useState(0);
@@ -65,6 +67,7 @@ export function AuthSessionProvider({ container, children }: { container: AuthCo
     () => ({
       status,
       user,
+      authAvailable,
       isDemo,
       updateDisplayName: async (displayName) => {
         if (!user) throw new Error('SESSION_NOT_AVAILABLE');
@@ -76,7 +79,7 @@ export function AuthSessionProvider({ container, children }: { container: AuthCo
         setStatus('signed-out');
       },
     }),
-    [status, user, isDemo, service],
+    [status, user, authAvailable, isDemo, service],
   );
 
   const actions = useMemo<AuthActions>(

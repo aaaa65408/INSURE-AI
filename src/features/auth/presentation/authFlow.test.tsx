@@ -5,6 +5,7 @@ import { AuthService } from '../application/AuthService';
 import { DemoAuthRepository } from '../data/DemoAuthRepository';
 import { LocalConsentStore } from '../data/LocalConsentStore';
 import { LocalProfileRepository } from '../data/LocalProfileRepository';
+import { UnavailableAuthRepository } from '../data/UnavailableAuthRepository';
 import { AuthSessionProvider } from './AuthSessionProvider';
 import { RequireSession } from './RequireSession';
 import { SignInPage } from './SignInPage';
@@ -16,9 +17,9 @@ function LocationProbe() {
   return null;
 }
 
-function renderApp(startAt: string) {
-  const demo = new DemoAuthRepository();
-  const container = { service: new AuthService(demo, demo, new LocalProfileRepository('王小明')), consent: new LocalConsentStore(), isDemo: true };
+function renderApp(startAt: string, mode: 'demo' | 'unavailable' = 'demo') {
+  const auth = mode === 'demo' ? new DemoAuthRepository() : new UnavailableAuthRepository();
+  const container = { service: new AuthService(auth, auth, new LocalProfileRepository('王小明')), consent: new LocalConsentStore(), mode };
   render(
     <AuthSessionProvider container={container}>
       <MemoryRouter initialEntries={[startAt]}>
@@ -85,5 +86,15 @@ describe('sign-in flow', () => {
     fireEvent.change(screen.getByLabelText('密碼'), { target: { value: '123' } });
     fireEvent.click(screen.getByRole('button', { name: '登入' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('電子郵件或密碼不正確。');
+  });
+
+  it('refuses every sign-in when no sign-in provider is configured', async () => {
+    window.localStorage.setItem('insureai:demo-session', JSON.stringify({ user: { id: 'demo-a@b.tw', email: 'a@b.tw' }, expiresAt: Date.now() + 3_600_000 }));
+    renderApp('/catalog/p1', 'unavailable');
+    expect(await screen.findByText(/尚未連接資料庫，無法登入/)).toBeInTheDocument();
+    expect(current.pathname).toBe('/sign-in');
+    expect(screen.getByRole('button', { name: '登入' })).toBeDisabled();
+    expect(screen.getByLabelText('電子郵件')).toBeDisabled();
+    expect(screen.queryByText('商品頁內容')).toBeNull();
   });
 });

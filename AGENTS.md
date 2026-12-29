@@ -11,3 +11,4 @@
 - Mock data types mirror `packages/*` domain models and `backend/api` DTOs; do not change backend, supabase or packages from here.
 - `android/` and `ios/` are committed Capacitor projects; paths in them point at `../node_modules`, never a sandbox path, and signing values come only from CI environment variables. Why: GitHub Actions builds the installers from these folders and no key may live in the repo.
 - CI workflows locate the client in the repo root or `apps/android-client` and install by whichever lockfile exists. Why: the same files must work in the Lovable-synced repo and in the monorepo.
+- Sign-in fails closed: `authMode.ts` picks Supabase when configured, otherwise `UnavailableAuthRepository`; the demo repository is reachable only behind `import.meta.env.DEV` plus `VITE_ENABLE_DEMO_AUTH=true`. Why: an installer must never accept arbitrary credentials.

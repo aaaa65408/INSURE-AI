@@ -55,7 +55,7 @@ export function DocumentsPage() {
           </Chip>
         ))}
       </div>
-      <MockDataNote text={isDocumentsMock ? '示範文件，上傳不會送出檔案' : '清單為這台裝置上傳過的文件'} />
+      {isDocumentsMock ? <MockDataNote text="示範文件，上傳不會送出檔案" /> : <p className="muted small">清單為這台裝置上傳過的文件</p>}
 
       <AsyncView state={request.state} onRetry={request.reload} loadingLabel="正在載入文件…" loadingRows={4}>
         {({ documents }) => {

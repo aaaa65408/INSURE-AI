@@ -65,7 +65,7 @@ export function FavoritesPage() {
           管理資料夾
         </Button>
       </div>
-      <MockDataNote text="收藏目前只儲存在這台裝置" />
+      <MockDataNote text="含示範收藏；收藏目前只儲存在這台裝置" />
 
       {shown.length === 0 ? (
         filtering ? (

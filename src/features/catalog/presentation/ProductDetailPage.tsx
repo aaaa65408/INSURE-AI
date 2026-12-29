@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { catalogService } from '@features/catalog/data/catalogContainer';
+import { catalogService, isCatalogMock } from '@features/catalog/data/catalogContainer';
 import { ProductSummaryCard } from '@features/catalog/presentation/ProductSummaryCard';
 import { VersionDocuments } from '@features/catalog/presentation/VersionDocuments';
 import { VersionLookupForm, type LookupResult } from '@features/catalog/presentation/VersionLookupForm';
@@ -10,6 +10,7 @@ import { useAsync } from '@shared/hooks/useAsync';
 import { routes } from '@shared/navigation/routes';
 import { useActivityLog } from '@shared/ports/activityLog';
 import { ButtonLink } from '@shared/ui/Button';
+import { MockDataNote } from '@shared/ui/Content';
 import { AsyncView, EmptyState } from '@shared/ui/States';
 
 /** 商品詳情: basics, find version by date, version timeline and the version's documents. */
@@ -38,6 +39,7 @@ export function ProductDetailPage() {
 
   return (
     <div className="page product-detail">
+      {isCatalogMock && <MockDataNote text="示範商品與示範版本，保險公司為虛構" />}
       <AsyncView
         state={overview.state}
         onRetry={overview.reload}

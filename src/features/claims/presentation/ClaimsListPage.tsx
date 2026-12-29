@@ -4,7 +4,7 @@ import { claimsStore } from '@features/claims/data/claimsContainer';
 import { CLAIM_STEPS } from '@features/claims/domain/claimModels';
 import { routes } from '@shared/navigation/routes';
 import { ButtonLink, IconButton } from '@shared/ui/Button';
-import { DisclaimerBar } from '@shared/ui/Content';
+import { DisclaimerBar, MockDataNote } from '@shared/ui/Content';
 import { EmptyState } from '@shared/ui/States';
 import { Tag } from '@shared/ui/Tag';
 import { useToast } from '@shared/ui/Toast';
@@ -20,6 +20,7 @@ export function ClaimsListPage() {
   return (
     <div className="page">
       <DisclaimerBar>理賠分析結果僅供參考，非保險公司正式理賠決定。</DisclaimerBar>
+      <MockDataNote text="含示範案件，分析使用示範規則與示範條款" />
       <ButtonLink icon="plus" to={routes.claimNew()}>
         新增理賠分析
       </ButtonLink>

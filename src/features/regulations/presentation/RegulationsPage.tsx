@@ -24,7 +24,7 @@ export function RegulationsPage() {
         initialValue={query}
         onSubmit={(text) => setParams(text ? { q: text } : {}, { replace: true })}
       />
-      <MockDataNote text="示範內容：條文為示範摘要，非條文原文，請以全國法規資料庫為準" />
+      <MockDataNote text="條文為示範摘要，非條文原文，請以全國法規資料庫為準" />
       <AsyncView
         state={search.state}
         onRetry={search.reload}

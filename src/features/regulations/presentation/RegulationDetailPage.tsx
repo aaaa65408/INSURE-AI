@@ -6,7 +6,7 @@ import { routes } from '@shared/navigation/routes';
 import { useActivityLog } from '@shared/ports/activityLog';
 import { BookmarkButton } from '@shared/ui/Actions';
 import { ButtonLink } from '@shared/ui/Button';
-import { ClauseBlock, Notice } from '@shared/ui/Content';
+import { ClauseBlock, MockDataNote, Notice } from '@shared/ui/Content';
 import { DefList } from '@shared/ui/Pieces';
 import { AsyncView, EmptyState } from '@shared/ui/States';
 import { Chip } from '@shared/ui/Tag';
@@ -33,6 +33,7 @@ export function RegulationDetailPage() {
 
   return (
     <div className="page">
+      <MockDataNote text="條文為示範摘要，非條文原文，請以全國法規資料庫為準" />
       <AsyncView
         state={request.state}
         onRetry={request.reload}

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { canStartOcr, DOCUMENT_TYPE_LABEL, OCR_STATUS, REVIEW_STATE } from '@features/documents/application/uploadRules';
-import { documentRepository } from '@features/documents/data/documentsContainer';
+import { documentRepository, isDocumentsMock } from '@features/documents/data/documentsContainer';
 import { DocumentPageViewer } from '@features/documents/presentation/DocumentPageViewer';
 import { errorMessage } from '@shared/errors/errorMessage';
 import { useAsync } from '@shared/hooks/useAsync';
 import { routes } from '@shared/navigation/routes';
 import { Button, ButtonLink } from '@shared/ui/Button';
-import { Notice } from '@shared/ui/Content';
+import { MockDataNote, Notice } from '@shared/ui/Content';
 import { DefList } from '@shared/ui/Pieces';
 import { AsyncView, EmptyState } from '@shared/ui/States';
 import { Tag } from '@shared/ui/Tag';
@@ -39,6 +39,7 @@ export function DocumentDetailPage() {
 
   return (
     <div className="page">
+      {isDocumentsMock && <MockDataNote text="示範文件與示範辨識結果，不是正式資料" />}
       <AsyncView
         state={request.state}
         onRetry={request.reload}
