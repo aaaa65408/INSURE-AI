@@ -1,0 +1,7 @@
+{
+  "name": "@insure-ai/claims-analysis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "INSURE AI Sprint 11 modular domain/application package; integration adapters pending."
+}

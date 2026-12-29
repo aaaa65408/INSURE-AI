@@ -1,0 +1,7 @@
+{
+  "name": "@insure-ai/historical-product-registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "INSURE AI Sprint 14 modular domain/application package; integration adapters pending."
+}

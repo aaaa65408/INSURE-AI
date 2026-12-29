@@ -1,8 +1,18 @@
-# INSURE AI — Android client
+# INSURE AI
 
-React 19 + TypeScript + Vite + Capacitor 7, following `docs/ARCHITECTURE_RULES.md`
+One repository for the whole product:
+
+| Folder | What it is |
+| --- | --- |
+| `/` (this folder: `src/`, `android/`, `ios/`, `index.html`, `package.json`) | Web, Android and iOS client. React 19 + TypeScript + Vite + Capacitor 7. |
+| `backend/api` | Fastify API. Its own `package.json`, `tsconfig.json` and tests; deployed to Render. |
+| `packages/*` | Domain modules (search, medical, claims, comparison, document ingestion, product history). |
+| `supabase/` | SQL migrations, seed and smoke test for the Supabase database. Files only; nothing here runs automatically. |
+| `docs/` | Architecture rules, data governance, integration status and sprint notes. |
+
+The client follows `docs/ARCHITECTURE_RULES.md`
 (Presentation → Application → Domain, Data → Domain contracts, features exposed only through `index.ts`).
-This folder is `apps/android-client` of the INSURE AI monorepo.
+Its typecheck, lint, tests and build only look at `src/`; `backend/`, `packages/`, `supabase/` and `docs/` are outside them.
 
 ## Start
 
@@ -109,6 +119,52 @@ repository secrets; a variable wins when both exist.
 
 When they are missing the run still succeeds with a warning, but the installer it produces cannot sign anyone in.
 
+## Backend API (`backend/api`)
+
+The API is independent of the client: install, test and run it from its own folder.
+
+```bash
+cd backend/api
+cp .env.example .env      # fill in SUPABASE_URL and SUPABASE_ANON_KEY (server side, never committed)
+npm install
+npm test                  # Vitest, tests/ only
+npm run dev               # http://127.0.0.1:3000, GET /health
+```
+
+| Variable | Meaning |
+| --- | --- |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | The same Supabase project the client signs in to. The API calls it with the signed-in user's token, so row-level security applies. |
+| `PORT` | Port to listen on (default 3000). Render sets it. |
+| `HOST` | Address to bind (default `127.0.0.1`). Must be `0.0.0.0` on Render. |
+| `LOG_LEVEL` | Log level (default `info`). |
+
+### Deploying to Render
+
+Create a **Web Service** from this repository with:
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `backend/api` (the API's `package.json` lives there, not in `backend/`) |
+| Runtime | Node 22 |
+| Build Command | `npm install --include=dev` |
+| Start Command | `npx tsx src/server.ts` |
+| Health Check Path | `/health` |
+| Environment | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `HOST=0.0.0.0` |
+
+Then put the service URL in `VITE_API_BASE_URL` for the client (see above).
+
+Known state of the API code, unchanged from the original monorepo: `npm run build` / `npm run typecheck` stop on
+type errors in `import-row-schema.ts`, `catalog-route.ts` and `error-handler.ts`, and `npm run lint` cannot parse
+TypeScript because the ESLint config has no TypeScript parser. That is why the start command above runs the source
+with `tsx`. Once those are fixed, switch to Build `npm install --include=dev && npm run build` and Start `npm start`.
+
+### Database (`supabase/`)
+
+`supabase/migrations` is the migration sequence for your own Supabase project. Nothing in this repository applies
+it. Review it and try it on a disposable Supabase project first (see `docs/integration/MIGRATION_NOTES.md` and
+`docs/integration/STATUS.md`), then apply it yourself with the Supabase CLI or SQL editor.
+Never put the `service_role` key in the client.
+
 ## Structure
 
 ```
@@ -146,5 +202,5 @@ font size preference scales the root font size. No Tailwind or UI library. The r
 
 ## Not included
 
-Reviewer workbench and role management; signing keys and store listings. No backend, Supabase migration or `packages/*` change belongs in this folder.
+Reviewer workbench and role management; signing keys and store listings. 
 Never commit secrets.

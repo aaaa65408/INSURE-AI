@@ -1,0 +1,7 @@
+{
+  "name": "@insure-ai/search-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "INSURE AI Sprint 9 modular domain/application package; integration adapters pending."
+}

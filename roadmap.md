@@ -1,4 +1,6 @@
 # Roadmap
 
-- [ ] Stage 0: fail-closed sign-in, sample-data labels, env docs, workflow env values — verify (typecheck, lint, tests, build, browser).
-- [ ] Bring `backend/`, `supabase/`, `packages/`, `docs/` from the monorepo ZIP into the project root; keep frontend checks from scanning them; backend runs on its own; README for local run and Render. Do not run migrations or enable Lovable Cloud.
+- [x] Stage 0: fail-closed sign-in, sample-data labels, env docs, workflow env values.
+- [x] `backend/`, `supabase/`, `packages/`, `docs/` brought into the repo root; client checks unaffected.
+- [ ] Waiting on the user: fix the backend's existing type and lint errors (backend code was not to be changed this round).
+- [ ] Waiting on the user: Supabase and Render values as GitHub variables; Google sign-in postponed.
