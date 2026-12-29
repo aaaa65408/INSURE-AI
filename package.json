@@ -13,12 +13,16 @@
     "test:watch": "vitest",
     "cap:add:android": "cap add android",
     "cap:sync": "cap sync android",
-    "cap:open:android": "cap open android"
+    "cap:open:android": "cap open android",
+    "cap:sync:ios": "cap sync ios",
+    "cap:open:ios": "cap open ios",
+    "assets:generate": "npx --yes @capacitor/assets generate --assetPath resources --android --ios --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#0b1426'"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/app": "^7",
     "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3",
     "@capacitor/splash-screen": "^7.0.2",
     "@supabase/supabase-js": "^2.49.1",
     "react": "^19.1.0",

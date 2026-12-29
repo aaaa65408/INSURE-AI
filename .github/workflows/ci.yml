@@ -9,12 +9,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Works whether this client is the repository root or lives in apps/android-client.
+      - name: Locate the client
+        run: |
+          if [ -f apps/android-client/package.json ]; then echo "APP_DIR=apps/android-client" >> "$GITHUB_ENV"; else echo "APP_DIR=." >> "$GITHUB_ENV"; fi
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          if [ -f bun.lock ] || [ -f bun.lockb ]; then bun install --frozen-lockfile
+          elif [ -f package-lock.json ]; then npm ci
+          else npm install; fi
       - run: npm run typecheck
+        working-directory: ${{ env.APP_DIR }}
       - run: npm run lint
+        working-directory: ${{ env.APP_DIR }}
       - run: npm run test
+        working-directory: ${{ env.APP_DIR }}
       - run: npm run build
+        working-directory: ${{ env.APP_DIR }}

@@ -9,3 +9,5 @@
 - Async screens render through `AsyncView` (loading, empty, error, retry); requests take an `AbortSignal`. Why: stability rules.
 - Sheets, drawers and dialogs that can be dismissed open through `useOverlayRoute`. Why: the Android back key must close them before leaving the page.
 - Mock data types mirror `packages/*` domain models and `backend/api` DTOs; do not change backend, supabase or packages from here.
+- `android/` and `ios/` are committed Capacitor projects; paths in them point at `../node_modules`, never a sandbox path, and signing values come only from CI environment variables. Why: GitHub Actions builds the installers from these folders and no key may live in the repo.
+- CI workflows locate the client in the repo root or `apps/android-client` and install by whichever lockfile exists. Why: the same files must work in the Lovable-synced repo and in the monorepo.

@@ -20,13 +20,59 @@ npm run test
 npm run build
 ```
 
-## Android
+## Android and iOS projects
+
+The native projects are committed in `android/` and `ios/` (Capacitor 7, appId `tw.insureai.app`, app name INSURE AI).
 
 ```bash
-npm run cap:add:android   # once; the android/ folder is generated locally
-npm run cap:sync
-npm run cap:open:android
+npm run build
+npm run cap:sync && npm run cap:open:android      # Android Studio, JDK 21
+npm run cap:sync:ios && npm run cap:open:ios      # Xcode 16 on a Mac (runs pod install)
 ```
+
+Launcher icons and splash screens are generated from the 1024 px sources in `resources/`
+(made from the original 1254 px robot-cat artwork). After changing a source, run `npm run assets:generate`.
+
+## Installers from GitHub Actions
+
+`.github/workflows/build-installers.yml` runs on every push to `main` (and on demand from the Actions page).
+To download: open the repository on GitHub → **Actions** → **Build installers** → the latest run →
+**Artifacts** at the bottom of the page. Artifacts are ZIP files kept for 90 days; a GitHub sign-in is required.
+
+| Artifact | Contents | Built when |
+| --- | --- | --- |
+| `insure-ai-android-debug-apk` | Test APK, one file for phones and tablets. Install it by opening the file on the device and allowing installs from that source. | Always |
+| `insure-ai-android-signed` | Signed release APK and AAB (the AAB is for Google Play). | Android secrets are set |
+| `insure-ai-ios-simulator` | `App.app` for the iOS Simulator on a Mac (`xcrun simctl install booted App.app`). It cannot be installed on an iPhone. | Always |
+| `insure-ai-ios-ipa` | IPA for real iPhones and iPads. | Apple secrets are set |
+
+When the secrets are missing, the signed steps are skipped and the run still succeeds.
+Set them in GitHub → **Settings → Secrets and variables → Actions → New repository secret**. Never commit their values.
+
+Android signing:
+
+| Secret | What it is |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | Your upload keystore, Base64 encoded. Create one with `keytool -genkeypair -v -keystore release.keystore -alias <alias> -keyalg RSA -keysize 2048 -validity 10000`, then `base64 -w 0 release.keystore` (macOS: `base64 -i release.keystore`). Keep the keystore file safe: updates must be signed with the same key. |
+| `ANDROID_KEYSTORE_PASSWORD` | The keystore password chosen in `keytool`. |
+| `ANDROID_KEY_ALIAS` | The alias chosen in `keytool`. |
+| `ANDROID_KEY_PASSWORD` | The key password chosen in `keytool` (often the same as the keystore password). |
+
+iPhone and iPad signing (needs a paid Apple Developer Program membership; without it only the Simulator build is possible):
+
+| Secret | What it is |
+| --- | --- |
+| `IOS_CERTIFICATE_P12_BASE64` | A signing certificate with its private key, exported from Keychain Access as `.p12`, Base64 encoded (`base64 -i certificate.p12`). Use an Apple Distribution certificate for Ad Hoc or App Store profiles, an Apple Development certificate for a development profile. Certificates are created at developer.apple.com → Certificates, Identifiers & Profiles. |
+| `IOS_CERTIFICATE_PASSWORD` | The password set when exporting the `.p12`. |
+| `IOS_PROVISIONING_PROFILE_BASE64` | A provisioning profile for the App ID `tw.insureai.app` that includes that certificate, downloaded from the same Apple page and Base64 encoded (`base64 -i profile.mobileprovision`). |
+
+The team ID, profile name and export type are read from the profile. An **Ad Hoc** profile gives an IPA that installs
+on the devices registered in that profile (for example with Apple Configurator or Xcode → Devices);
+an **App Store** profile gives an IPA for TestFlight and App Store upload, which does not install directly.
+
+The workflows find the client in the repository root or in `apps/android-client`. GitHub only runs workflows from
+the repository root, so in the monorepo move `.github/workflows/*.yml` from this folder to the root `.github/workflows/`.
+With a `bun.lock` they install with Bun, with a `package-lock.json` with `npm ci`, otherwise with `npm install`.
 
 The hardware back key steps back through history (sheets and drawers are history entries, so they close first)
 and leaves the app only from the first screen. Safe-area insets are applied to the top bar, bottom navigation and sheets.
@@ -78,6 +124,5 @@ font size preference scales the root font size. No Tailwind or UI library. The r
 
 ## Not included
 
-Reviewer workbench and role management; Android launcher icons (a 1024 px source of the app icon is needed);
-signing keys, APK or AAB. No backend, Supabase migration or `packages/*` change belongs in this folder.
+Reviewer workbench and role management; signing keys and store listings. No backend, Supabase migration or `packages/*` change belongs in this folder.
 Never commit secrets.
